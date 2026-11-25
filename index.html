@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoodTracker | Diário de humor</title>
+  <meta name="description" content="Registre seu humor diário com ícones e cores, veja o gráfico da semana e anote como foi o dia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <p class="marca">mood<b>tracker</b></p>
+      <p class="seq" id="seq"></p>
+    </header>
+
+    <section class="registro cartao" aria-labelledby="reg-titulo">
+      <div class="registro__topo">
+        <button class="seta" id="dia-ant" aria-label="Dia anterior">‹</button>
+        <div><p class="registro__data" id="reg-data"></p><h1 id="reg-titulo">Como você está hoje?</h1></div>
+        <button class="seta" id="dia-prox" aria-label="Próximo dia">›</button>
+      </div>
+      <div class="humores" id="humores" role="radiogroup" aria-label="Humor"></div>
+      <div class="extras" id="extras">
+        <p class="rotulo">O que influenciou seu dia?</p>
+        <div class="tags" id="tags"></div>
+        <label class="nota"><span class="sr">Anotação do dia</span>
+          <textarea id="nota" rows="3" maxlength="400" placeholder="Escreva algo sobre o seu dia (opcional)…"></textarea>
+        </label>
+        <div class="registro__acoes">
+          <span class="salvo" id="salvo" aria-live="polite"></span>
+          <button class="link" id="apagar">Apagar registro do dia</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao semana">
+      <div class="sec-topo">
+        <h2>Sua semana</h2>
+        <div class="nav-sem"><button class="seta pequena" id="sem-ant" aria-label="Semana anterior">‹</button><span id="sem-txt"></span><button class="seta pequena" id="sem-prox" aria-label="Próxima semana">›</button></div>
+      </div>
+      <svg class="grafico" id="grafico" viewBox="0 0 700 260" role="img" aria-label="Gráfico do humor na semana"></svg>
+      <div class="resumo" id="resumo-sem"></div>
+    </section>
+
+    <section class="cartao mes">
+      <div class="sec-topo">
+        <h2 id="mes-titulo">Mês</h2>
+        <div class="nav-sem"><button class="seta pequena" id="mes-ant" aria-label="Mês anterior">‹</button><button class="seta pequena" id="mes-prox" aria-label="Próximo mês">›</button></div>
+      </div>
+      <div class="cal-cab" aria-hidden="true"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+      <div class="cal" id="cal"></div>
+      <div class="legenda" id="legenda"></div>
+    </section>
+
+    <section class="cartao insights">
+      <h2>O que aparece nos seus dias</h2>
+      <div id="insights"></div>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
